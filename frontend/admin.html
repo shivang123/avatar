@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avatar Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/components.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+
+  <!-- ── Login gate ── -->
+  <div class="login-gate" id="login-gate">
+    <div class="login-card">
+      <div class="login-logo">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <circle cx="11" cy="16" r="9" fill="var(--blue-strong)" opacity="0.9"/>
+          <circle cx="21" cy="16" r="9" fill="none" stroke="var(--blue-strong)" stroke-width="1.5"/>
+          <circle cx="21" cy="10" r="3" fill="var(--yellow-strong)"/>
+        </svg>
+        <h1>Avatar Admin</h1>
+      </div>
+      <form id="login-form">
+        <div class="field">
+          <label class="label" for="password-input">Password</label>
+          <input class="input" type="password" id="password-input" placeholder="Enter admin password" autocomplete="current-password" required />
+          <div class="login-error" id="login-error">Incorrect password.</div>
+        </div>
+        <button class="btn btn--primary" type="submit" style="width:100%;margin-top:var(--space-4)">
+          <svg class="icon icon--sm"><use href="/icons.svg#i-lock"/></svg>
+          Sign in
+        </button>
+      </form>
+      <div style="margin-top:var(--space-4);display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);color:var(--text-faint)">
+        <svg class="icon icon--sm"><use href="/icons.svg#i-shield"/></svg>
+        Session protected. Only you can view these conversations.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Dashboard ── -->
+  <div class="admin-wrap" id="dashboard" style="display:none">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div style="display:flex;align-items:center;gap:var(--space-2)">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <circle cx="11" cy="16" r="9" fill="var(--blue-strong)" opacity="0.9"/>
+            <circle cx="21" cy="16" r="9" fill="none" stroke="var(--blue-strong)" stroke-width="1.5"/>
+            <circle cx="21" cy="10" r="3" fill="var(--yellow-strong)"/>
+          </svg>
+          <span class="sidebar-title">Inbox</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:var(--space-2)">
+          <button class="theme-toggle" id="admin-theme-btn" title="Toggle theme" aria-label="Toggle theme">
+            <svg class="icon icon--sm"><use href="/icons.svg#i-sun" id="admin-theme-icon"/></svg>
+          </button>
+          <button class="btn btn--ghost btn--sm" id="logout-btn" title="Sign out">
+            <svg class="icon icon--sm"><use href="/icons.svg#i-logout"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sidebar-list scroll" id="conversation-list">
+        <div style="padding:var(--space-5);text-align:center;color:var(--text-faint);font-size:var(--text-sm)">Loading…</div>
+      </div>
+    </div>
+
+    <!-- Thread panel -->
+    <div class="thread-panel" id="thread-panel">
+      <!-- Empty state -->
+      <div class="thread-empty" id="thread-empty">
+        <svg class="icon"><use href="/icons.svg#i-message"/></svg>
+        <p>Select a conversation</p>
+      </div>
+
+      <!-- Thread view (hidden until conversation selected) -->
+      <div id="thread-view" style="display:none;flex:1;display:none;flex-direction:column;overflow:hidden">
+        <div class="thread-header" id="thread-header">
+          <!-- back button (mobile) -->
+          <button class="btn btn--ghost btn--sm" id="back-btn" style="display:none">
+            <svg class="icon icon--sm"><use href="/icons.svg#i-arrow-left"/></svg>
+          </button>
+          <div class="avatar-initials" id="thread-avatar" style="font-size:var(--text-xs)"></div>
+          <div class="thread-header-info">
+            <div class="thread-name" id="thread-name"></div>
+            <div class="thread-meta" id="thread-meta"></div>
+          </div>
+          <button class="btn btn--secondary btn--sm" id="resolve-btn" style="display:none">
+            <svg class="icon icon--sm"><use href="/icons.svg#i-check"/></svg>
+            Mark resolved
+          </button>
+        </div>
+
+        <div class="thread-messages scroll" id="thread-messages"></div>
+
+        <div class="thread-composer">
+          <div class="thread-composer-note">Posting as you — visitor sees your photo, not your name. Avatar does not reply to your messages.</div>
+          <div class="composer" id="admin-composer">
+            <textarea
+              id="admin-input"
+              placeholder="Reply as yourself… (Enter to send, Shift+Enter for new line)"
+              rows="1"
+              aria-label="Admin reply"
+            ></textarea>
+            <button class="btn-send" id="admin-send-btn" aria-label="Send">
+              <svg class="icon"><use href="/icons.svg#i-send"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/admin.ts"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avatar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/components.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <!-- ── Header ── -->
+  <header class="site-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="11" cy="16" r="9" fill="var(--blue-strong)" opacity="0.9"/>
+        <circle cx="21" cy="16" r="9" fill="none" stroke="var(--blue-strong)" stroke-width="1.5"/>
+        <circle cx="21" cy="10" r="3" fill="var(--yellow-strong)"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">Avatar</span>
+        <span class="brand-sub" id="owner-subtitle">Digital Twin</span>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="name-field" title="Your name or initials">
+        <svg class="icon icon--sm" style="color:var(--text-faint)"><use href="/icons.svg#i-user"/></svg>
+        <input id="visitor-name" type="text" placeholder="Your name" maxlength="30" autocomplete="off" />
+      </div>
+
+      <label class="switch" title="Keep this conversation across refreshes">
+        <input type="checkbox" id="keep-chat" checked />
+        <span class="track"><span class="thumb"></span></span>
+        <span class="switch-label">Keep chat</span>
+      </label>
+
+      <button class="btn btn--secondary btn--sm" id="reset-btn" title="Start a new conversation">Reset</button>
+
+      <button class="theme-toggle" id="theme-btn" title="Toggle theme" aria-label="Toggle theme">
+        <svg class="icon icon--sm"><use href="/icons.svg#i-sun" id="theme-icon"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Chat ── -->
+  <div class="chat-wrap">
+    <div class="chat-scroll scroll" id="chat-scroll">
+      <div class="chat-scroll-inner" id="messages">
+        <!-- Intro shown when empty -->
+        <div class="intro" id="intro">
+          <img src="/avatar-robot-round.png" alt="Avatar" class="intro-avatar" />
+          <h1 class="intro-title" id="intro-title">Chat with Avatar</h1>
+          <p class="intro-sub" id="intro-sub">Ask me anything about my background, skills, or experience. I'm here to help.</p>
+          <div class="suggestions" id="suggestions">
+            <button class="chip" data-prompt="Who is Shivang Pathak?">Who are you?</button>
+            <button class="chip" data-prompt="What are your core technical skills?">Technical skills</button>
+            <button class="chip" data-prompt="Tell me about your Kubernetes experience">Kubernetes experience</button>
+            <button class="chip" data-prompt="What AI projects have you worked on?">AI projects</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Composer ── -->
+    <div class="composer-dock">
+      <div class="composer" id="composer">
+        <textarea
+          id="chat-input"
+          placeholder="Message Avatar… (Enter to send, Shift+Enter for new line)"
+          rows="1"
+          aria-label="Message"
+        ></textarea>
+        <button class="btn-send" id="send-btn" disabled aria-label="Send">
+          <svg class="icon"><use href="/icons.svg#i-send"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

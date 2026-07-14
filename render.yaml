@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: avatar
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    region: singapore   # change to nearest region to your Supabase project
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false   # set in Render dashboard
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: OWNER_NAME
+        sync: false
+      - key: PUSHOVER_USER
+        sync: false
+      - key: PUSHOVER_TOKEN
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: MODEL
+        value: gpt-4o-mini
+      - key: COOKIE_SECURE
+        value: "1"
